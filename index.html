@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Organic Chemistry Portal: Carbonyls & Carboxylic Acids</title>
+  <meta name="description" content="An interactive, game-based learning portal for Aldehydes, Ketones, and Carboxylic Acids with chemistry challenges, interactive structures, and a certified quiz.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Toast Notifications -->
+  <div id="toast" class="toast-msg">
+    <span id="toast-icon"></span>
+    <span id="toast-text">Welcome!</span>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav-container">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 16.5c-1.5 1.26-2.5 3.19-2.5 5.5h20c0-2.31-1-4.24-2.5-5.5"></path>
+          <path d="M12 2v14.5"></path>
+          <path d="M9 7.5h6"></path>
+          <path d="M10 12h4"></path>
+        </svg>
+        <span>ChemLab Interactive</span>
+      </div>
+      <nav id="main-nav" style="display: none;">
+        <ul>
+          <li><a href="#concepts" class="active">Concepts</a></li>
+          <li><a href="#games">Game Zone</a></li>
+          <li><a href="#quiz">Quiz Lab</a></li>
+        </ul>
+      </nav>
+      <div id="student-profile" class="student-badge-nav">
+        <span class="student-avatar" id="avatar-initial">S</span>
+        <span id="nav-student-name">Student</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Portal -->
+  <main class="container">
+    
+    <!-- Hero / Onboarding Section -->
+    <section id="hero-section" class="hero">
+      <div class="hero-badge">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 16v-4"></path>
+          <path d="M12 8h.01"></path>
+        </svg>
+        Organic Chemistry Study Center
+      </div>
+      <h1>Mastering <span>Aldehydes, Ketones & Acids</span></h1>
+      <p>Dive into carbonyl compounds and carboxylic acids through interactive visualizers, drag-and-drop structural matching, organic synthesis reaction labs, and a personalized quiz.</p>
+      
+      <!-- Student Onboarding Form -->
+      <div id="onboarding-container" class="glass onboarding-card">
+        <h2>Begin Your Journey</h2>
+        <p style="margin-bottom: 1.5rem; font-size: 0.9rem;">Enter your name to unlock the chemistry modules, games, and earn your achievement certificate.</p>
+        <form id="onboarding-form" onsubmit="event.preventDefault(); registerStudent();">
+          <div class="form-group">
+            <label for="student-name-input">Student Name</label>
+            <div class="input-glow-container">
+              <input type="text" id="student-name-input" placeholder="Enter your full name" required autocomplete="off">
+            </div>
+          </div>
+          <button type="submit" class="btn">
+            Unlock Learning Portal
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <div id="dashboard-welcome" style="display: none; margin-top: 1rem;">
+        <h2 style="font-size: 2rem;">Welcome back, <span id="welcome-name" style="color: var(--color-aldehyde);">Scientist</span>!</h2>
+        <p>Choose a section below to start exploring carbonyl and carboxyl reactions.</p>
+      </div>
+    </section>
+
+    <!-- Content Sections Wrapper (Visible after Onboarding) -->
+    <div id="portal-content" style="display: none;">
+      
+      <!-- Concepts Section -->
+      <section id="concepts">
+        <div class="section-header">
+          <h2>1. Core Concepts Explorer</h2>
+          <p>Click on any compound family to investigate structural properties, functional groups, reactions, and physical traits.</p>
+        </div>
+        
+        <div class="cards-grid">
+          <!-- Aldehydes Card -->
+          <div class="glass concept-card" style="--card-color: var(--color-aldehyde); --card-color-grad: var(--color-aldehyde-grad); --card-glow: var(--color-aldehyde-glow);">
+            <div class="card-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"></path>
+                <path d="M12 8V12"></path>
+                <path d="M16 12H8"></path>
+              </svg>
+            </div>
+            <h3>Aldehydes</h3>
+            <span class="functional-group-pill">-CHO</span>
+            <p>Carbonyl compounds where the carbonyl carbon is bonded to at least one hydrogen atom. Extremely reactive, susceptible to oxidation, and key to synthesis and fragrances.</p>
+            <button class="learn-more-btn" onclick="showConcept('aldehyde')">
+              Explore Structure & Tests
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Ketones Card -->
+          <div class="glass concept-card" style="--card-color: var(--color-ketone); --card-color-grad: var(--color-ketone-grad); --card-glow: var(--color-ketone-glow);">
+            <div class="card-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M12 3v18"></path>
+                <path d="M3 12h18"></path>
+                <circle cx="12" cy="12" r="4"></circle>
+              </svg>
+            </div>
+            <h3>Ketones</h3>
+            <span class="functional-group-pill">&gt;C=O</span>
+            <p>Carbonyl compounds where the carbonyl carbon is bonded to two alkyl or aryl carbon groups. Less reactive than aldehydes, widely used as industrial solvents (e.g. acetone).</p>
+            <button class="learn-more-btn" onclick="showConcept('ketone')">
+              Explore Structure & Properties
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Carboxylic Acids Card -->
+          <div class="glass concept-card" style="--card-color: var(--color-acid); --card-color-grad: var(--color-acid-grad); --card-glow: var(--color-acid-glow);">
+            <div class="card-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </div>
+            <h3>Carboxylic Acids</h3>
+            <span class="functional-group-pill">-COOH</span>
+            <p>Organic compounds containing a carboxyl group, displaying acidic properties due to resonance stabilization of the carboxylate anion. Found in foods and polymers.</p>
+            <button class="learn-more-btn" onclick="showConcept('acid')">
+              Explore Acidity & Synthesis
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Concept Detail Panels -->
+        <!-- Aldehyde Detail Panel -->
+        <div id="aldehyde-panel" class="glass detail-panel" style="--panel-color: var(--color-aldehyde);">
+          <div class="detail-header">
+            <div>
+              <h3>Aldehyde Lab</h3>
+              <p>General Formula: <code>R-CHO</code></p>
+            </div>
+            <button class="btn-close" onclick="closeConcept('aldehyde')">&times;</button>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-viz">
+              <!-- Interactive SVG of Acetaldehyde -->
+              <svg class="viz-svg-container chemical-svg" viewBox="0 0 100 80">
+                <!-- Methyl Carbon C -->
+                <circle cx="20" cy="50" r="4" fill="var(--text-primary)" class="highlight-group" data-lbl="Methyl Carbon (sp³)"></circle>
+                <!-- Carbonyl Carbon C -->
+                <circle cx="50" cy="50" r="4" fill="var(--text-primary)" class="highlight-group" data-lbl="Carbonyl Carbon (sp²)"></circle>
+                <!-- Oxygen O -->
+                <circle cx="65" cy="24" r="4" fill="#ef4444" class="highlight-group" data-lbl="Carbonyl Oxygen (Highly Electronegative)"></circle>
+                <!-- Hydrogen H (Aldehydic) -->
+                <circle cx="65" cy="65" r="3" fill="#60a5fa" class="highlight-group" data-lbl="Aldehydic Hydrogen (C-H bond)"></circle>
+                
+                <!-- Hydrogens on Methyl -->
+                <circle cx="10" cy="35" r="3" fill="#cbd5e1" class="highlight-group" data-lbl="Methyl Hydrogen"></circle>
+                <circle cx="10" cy="65" r="3" fill="#cbd5e1" class="highlight-group" data-lbl="Methyl Hydrogen"></circle>
+                <circle cx="20" cy="70" r="3" fill="#cbd5e1" class="highlight-group" data-lbl="Methyl Hydrogen"></circle>
+
+                <!-- Bonds -->
+                <!-- C-C bond -->
+                <line x1="24" y1="50" x2="46" y2="50" stroke="var(--text-secondary)" stroke-width="2.5"></line>
+                <!-- C=O bond (Double line) -->
+                <line x1="52" y1="46" x2="63" y2="27" stroke="#ef4444" stroke-width="2"></line>
+                <line x1="55" y1="48" x2="66" y2="29" stroke="#ef4444" stroke-width="2"></line>
+                <!-- C-H (aldehydic) bond -->
+                <line x1="53" y1="53" x2="62" y2="62" stroke="var(--text-secondary)" stroke-width="2"></line>
+                <!-- C-H bonds (methyl) -->
+                <line x1="18" y1="47" x2="12" y2="38" stroke="var(--text-secondary)" stroke-width="1.5"></line>
+                <line x1="18" y1="53" x2="12" y2="62" stroke="var(--text-secondary)" stroke-width="1.5"></line>
+                <line x1="20" y1="54" x2="20" y2="67" stroke="var(--text-secondary)" stroke-width="1.5"></line>
+              </svg>
+              <div class="viz-title" id="aldehyde-node-info">Hover atoms to explore bonding</div>
+              <div class="structure-labels">
+                <span class="structure-label-item">Name: <strong>Ethanal</strong></span>
+                <span class="structure-label-item">Class: <strong>Aldehyde</strong></span>
+              </div>
+            </div>
+            
+            <div class="detail-info">
+              <div class="detail-section-block">
+                <h4>Distinctive Features & Nomenclature</h4>
+                <p>Named by replacing the terminal <strong>-e</strong> of the parent alkane with <strong>-al</strong>. Because the carbonyl carbon must be terminal (at the end of the chain), it is always designated as carbon 1.</p>
+              </div>
+              <div class="detail-section-block">
+                <h4>Key Physical Properties</h4>
+                <div class="properties-list">
+                  <div class="property-item">
+                    <div class="property-label">Boiling Point</div>
+                    <div class="property-val">Higher than Alkanes, Lower than Alcohols</div>
+                  </div>
+                  <div class="property-item">
+                    <div class="property-label">Solubility</div>
+                    <div class="property-val">Soluble in water up to 4 carbons (H-bonding)</div>
+                  </div>
+                </div>
+              </div>
+              <div class="detail-section-block">
+                <h4>Diagnostic Chemical Tests</h4>
+                <div class="reactions-list">
+                  <div class="reaction-card">
+                    <span class="rxn-badge" style="color: var(--color-aldehyde);">Tollens' Test</span>
+                    <span class="rxn-equation">R-CHO + 2[Ag(NH₃)₂]⁺ + 3OH⁻ &rarr; R-COO⁻ + 2Ag&darr; + 4NH₃ + 2H₂O</span>
+                    <span class="rxn-desc">Formulation of a bright silver mirror on the tube walls.</span>
+                  </div>
+                  <div class="reaction-card">
+                    <span class="rxn-badge" style="color: var(--color-aldehyde);">Fehling's Test</span>
+                    <span class="rxn-equation">R-CHO + 2Cu²⁺ + 5OH⁻ &rarr; R-COO⁻ + Cu₂O&darr; + 3H₂O</span>
+                    <span class="rxn-desc">Formation of a red precipitate of Copper(I) Oxide.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ketone Detail Panel -->
+        <div id="ketone-panel" class="glass detail-panel" style="--panel-color: var(--color-ketone);">
+          <div class="detail-header">
+            <div>
+              <h3>Ketone Lab</h3>
+              <p>General Formula: <code>R-CO-R'</code></p>
+            </div>
+            <button class="btn-close" onclick="closeConcept('ketone')">&times;</button>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-viz">
+              <!-- Interactive SVG of Acetone -->
+              <svg class="viz-svg-container chemical-svg" viewBox="0 0 100 80">
+                <!-- Carbonyl Carbon C -->
+                <circle cx="50" cy="50" r="4" fill="var(--text-primary)" class="highlight-group" data-lbl="Carbonyl Carbon (sp² hybridized)"></circle>
+                <!-- Oxygen O -->
+                <circle cx="50" cy="22" r="4" fill="#ef4444" class="highlight-group" data-lbl="Carbonyl Oxygen (Nucleophilic site)"></circle>
+                
+                <!-- Left Methyl Carbon -->
+                <circle cx="20" cy="65" r="4" fill="var(--text-primary)" class="highlight-group" data-lbl="Alpha Carbon (left methyl)"></circle>
+                <!-- Right Methyl Carbon -->
+                <circle cx="80" cy="65" r="4" fill="var(--text-primary)" class="highlight-group" data-lbl="Alpha Carbon (right methyl)"></circle>
+
+                <!-- Left Methyl Hydrogens -->
+                <circle cx="10" cy="55" r="3" fill="#cbd5e1" class="highlight-group" data-lbl="Hydrogen"></circle>
+                <circle cx="15" cy="78" r="3" fill="#cbd5e1" class="highlight-group" data-lbl="Hydrogen"></circle>
+                <circle cx="28" cy="78" r="3" fill="#cbd5e1" class="highlight-group" data-lbl="Hydrogen"></circle>
+
+                <!-- Right Methyl Hydrogens -->
+                <circle cx="90" cy="55" r="3" fill="#cbd5e1" class="highlight-group" data-lbl="Hydrogen"></circle>
+                <circle cx="85" cy="78" r="3" fill="#cbd5e1" class="highlight-group" data-lbl="Hydrogen"></circle>
+                <circle cx="72" cy="78" r="3" fill="#cbd5e1" class="highlight-group" data-lbl="Hydrogen"></circle>
+
+                <!-- Bonds -->
+                <!-- C=O Double bond -->
+                <line x1="48.5" y1="46" x2="48.5" y2="26" stroke="#ef4444" stroke-width="2"></line>
+                <line x1="51.5" y1="46" x2="51.5" y2="26" stroke="#ef4444" stroke-width="2"></line>
+                <!-- C-C bonds -->
+                <line x1="47" y1="52" x2="23" y2="63" stroke="var(--text-secondary)" stroke-width="2.5"></line>
+                <line x1="53" y1="52" x2="77" y2="63" stroke="var(--text-secondary)" stroke-width="2.5"></line>
+                
+                <!-- H bonds Left -->
+                <line x1="18" y1="62" x2="12" y2="57" stroke="var(--text-secondary)" stroke-width="1.5"></line>
+                <line x1="18" y1="68" x2="16" y2="75" stroke="var(--text-secondary)" stroke-width="1.5"></line>
+                <line x1="22" y1="68" x2="26" y2="75" stroke="var(--text-secondary)" stroke-width="1.5"></line>
+                <!-- H bonds Right -->
+                <line x1="82" y1="62" x2="88" y2="57" stroke="var(--text-secondary)" stroke-width="1.5"></line>
+                <line x1="82" y1="68" x2="84" y2="75" stroke="var(--text-secondary)" stroke-width="1.5"></line>
+                <line x1="78" y1="68" x2="74" y2="75" stroke="var(--text-secondary)" stroke-width="1.5"></line>
+              </svg>
+              <div class="viz-title" id="ketone-node-info">Hover atoms to explore bonding</div>
+              <div class="structure-labels">
+                <span class="structure-label-item">Name: <strong>Propanone (Acetone)</strong></span>
+                <span class="structure-label-item">Class: <strong>Ketone</strong></span>
+              </div>
+            </div>
+            
+            <div class="detail-info">
+              <div class="detail-section-block">
+                <h4>Distinctive Features & Nomenclature</h4>
+                <p>Named by replacing the terminal <strong>-e</strong> of the parent alkane with <strong>-one</strong>. The position of the carbonyl carbon must be indicated by a number in carbon chains of 5 or more atoms.</p>
+              </div>
+              <div class="detail-section-block">
+                <h4>Key Physical Properties</h4>
+                <div class="properties-list">
+                  <div class="property-item">
+                    <div class="property-label">Reactivity</div>
+                    <div class="property-val">Resistant to mild oxidation (differs from Aldehydes)</div>
+                  </div>
+                  <div class="property-item">
+                    <div class="property-label">Boiling Point</div>
+                    <div class="property-val">Slightly lower than aldehydes of similar molecular mass</div>
+                  </div>
+                </div>
+              </div>
+              <div class="detail-section-block">
+                <h4>Diagnostic Chemical Reactions</h4>
+                <div class="reactions-list">
+                  <div class="reaction-card">
+                    <span class="rxn-badge" style="color: var(--color-ketone);">Iodoform Reaction</span>
+                    <span class="rxn-equation">R-CO-CH₃ + 3I₂ + 4OH⁻ &rarr; R-COO⁻ + CHI₃&darr; (yellow) + 3I⁻ + 3H₂O</span>
+                    <span class="rxn-desc">Identifies methyl ketones by forming a pale yellow iodoform precipitate.</span>
+                  </div>
+                  <div class="reaction-card">
+                    <span class="rxn-badge" style="color: var(--color-ketone);">Reduction</span>
+                    <span class="rxn-equation">R-CO-R' + NaBH₄ + H₂O &rarr; R-CH(OH)-R'</span>
+                    <span class="rxn-desc">Reduces ketones into secondary alcohols.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carboxylic Acid Detail Panel -->
+        <div id="acid-panel" class="glass detail-panel" style="--panel-color: var(--color-acid);">
+          <div class="detail-header">
+            <div>
+              <h3>Carboxylic Acid Lab</h3>
+              <p>General Formula: <code>R-COOH</code></p>
+            </div>
+            <button class="btn-close" onclick="closeConcept('acid')">&times;</button>
+          </div>
+          <div class="detail-grid">
+            <div class="detail-viz">
+              <!-- Interactive SVG of Acetic Acid -->
+              <svg class="viz-svg-container chemical-svg" viewBox="0 0 100 80">
+                <!-- Methyl Carbon C -->
+                <circle cx="20" cy="50" r="4" fill="var(--text-primary)" class="highlight-group" data-lbl="Methyl Carbon (sp³)"></circle>
+                <!-- Carboxyl Carbon C -->
+                <circle cx="50" cy="50" r="4" fill="var(--text-primary)" class="highlight-group" data-lbl="Carboxyl Carbon (sp²)"></circle>
+                <!-- Carbonyl Oxygen =O -->
+                <circle cx="65" cy="24" r="4" fill="#ef4444" class="highlight-group" data-lbl="Carbonyl Oxygen (=O)"></circle>
+                <!-- Hydroxyl Oxygen -O- -->
+                <circle cx="65" cy="65" r="4" fill="#ef4444" class="highlight-group" data-lbl="Hydroxyl Oxygen (-O-)"></circle>
+                <!-- Acidic Hydrogen -H -->
+                <circle cx="85" cy="65" r="3" fill="#22c55e" class="highlight-group" data-lbl="Acidic Hydrogen (cleaves in water)"></circle>
+                
+                <!-- Hydrogens on Methyl -->
+                <circle cx="10" cy="35" r="3" fill="#cbd5e1" class="highlight-group" data-lbl="Methyl Hydrogen"></circle>
+                <circle cx="10" cy="65" r="3" fill="#cbd5e1" class="highlight-group" data-lbl="Methyl Hydrogen"></circle>
+                <circle cx="20" cy="70" r="3" fill="#cbd5e1" class="highlight-group" data-lbl="Methyl Hydrogen"></circle>
+
+                <!-- Bonds -->
+                <!-- C-C bond -->
+                <line x1="24" y1="50" x2="46" y2="50" stroke="var(--text-secondary)" stroke-width="2.5"></line>
+                <!-- C=O double bond -->
+                <line x1="52" y1="46" x2="63" y2="27" stroke="#ef4444" stroke-width="2"></line>
+                <line x1="55" y1="48" x2="66" y2="29" stroke="#ef4444" stroke-width="2"></line>
+                <!-- C-O single bond -->
+                <line x1="53" y1="53" x2="62" y2="62" stroke="#ef4444" stroke-width="2"></line>
+                <!-- O-H bond -->
+                <line x1="69" y1="65" x2="81" y2="65" stroke="var(--text-secondary)" stroke-width="1.8"></line>
+                
+                <!-- Methyl C-H bonds -->
+                <line x1="18" y1="47" x2="12" y2="38" stroke="var(--text-secondary)" stroke-width="1.5"></line>
+                <line x1="18" y1="53" x2="12" y2="62" stroke="var(--text-secondary)" stroke-width="1.5"></line>
+                <line x1="20" y1="54" x2="20" y2="67" stroke="var(--text-secondary)" stroke-width="1.5"></line>
+              </svg>
+              <div class="viz-title" id="acid-node-info">Hover atoms to explore bonding</div>
+              <div class="structure-labels">
+                <span class="structure-label-item">Name: <strong>Ethanoic (Acetic) Acid</strong></span>
+                <span class="structure-label-item">Class: <strong>Carboxylic Acid</strong></span>
+              </div>
+            </div>
+            
+            <div class="detail-info">
+              <div class="detail-section-block">
+                <h4>Acidity & Resonance Stabilization</h4>
+                <p>Carboxylic acids ionize in aqueous solution to yield a carboxylate ion and hydronium ion. The negative charge in the carboxylate anion (<code>R-COO⁻</code>) is delocalized equally over two electronegative oxygen atoms via resonance, granting it significant stability compared to alcohols.</p>
+              </div>
+              <div class="detail-section-block">
+                <h4>Key Physical Properties</h4>
+                <div class="properties-list">
+                  <div class="property-item">
+                    <div class="property-label">Boiling Point</div>
+                    <div class="property-val">Higher than alcohols (form stable intermolecular dimers)</div>
+                  </div>
+                  <div class="property-item">
+                    <div class="property-label">Odor</div>
+                    <div class="property-val">Pungent or sour (e.g., vinegar scent of acetic acid)</div>
+                  </div>
+                </div>
+              </div>
+              <div class="detail-section-block">
+                <h4>Diagnostic Chemical Reactions</h4>
+                <div class="reactions-list">
+                  <div class="reaction-card">
+                    <span class="rxn-badge" style="color: var(--color-acid);">Esterification</span>
+                    <span class="rxn-equation">R-COOH + R'-OH &harr; R-COOR' + H₂O  (Conc. H₂SO₄)</span>
+                    <span class="rxn-desc">Acid catalyzes condensation with alcohol to form sweet, fruity-smelling esters.</span>
+                  </div>
+                  <div class="reaction-card">
+                    <span class="rxn-badge" style="color: var(--color-acid);">Sodium Bicarbonate Test</span>
+                    <span class="rxn-equation">R-COOH + NaHCO₃ &rarr; R-COONa + CO₂&darr; + H₂O</span>
+                    <span class="rxn-desc">Produces vigorous effervescence of Carbon Dioxide gas, confirming acid presence.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Games Section -->
+      <section id="games">
+        <div class="section-header">
+          <h2>2. Chemistry Game Zone</h2>
+          <p>Put your naming, sorting, and synthesis skills to the test with our interactive educational mini-games.</p>
+        </div>
+
+        <div class="game-tabs">
+          <button id="tab-game1" class="game-tab active-tab" onclick="switchGame(1)">Functional Group Matcher</button>
+          <button id="tab-game2" class="game-tab" onclick="switchGame(2)">Organic Synthesis Lab</button>
+        </div>
+
+        <!-- Game 1: Matcher -->
+        <div id="game1-container" class="game-container active-game">
+          <div class="glass game-card">
+            <div class="game-description">
+              <h3>Functional Group Matcher</h3>
+              <p>Drag the chemical molecules on the left and drop them into their correct functional group classifications on the right.</p>
+            </div>
+            
+            <div class="matching-game-layout">
+              <div class="drag-source-container" id="draggable-molecules-pool">
+                <!-- JS will populate these dynamically -->
+              </div>
+              
+              <div class="drop-targets-container">
+                <div class="drop-target drop-target-aldehyde" data-group="aldehyde">
+                  <div class="drop-target-header">
+                    <span class="drop-target-title" style="color: var(--color-aldehyde);">Aldehydes (-CHO)</span>
+                  </div>
+                  <div class="drop-items-box" id="drop-box-aldehyde"></div>
+                </div>
+                
+                <div class="drop-target drop-target-ketone" data-group="ketone">
+                  <div class="drop-target-header">
+                    <span class="drop-target-title" style="color: var(--color-ketone);">Ketones (&gt;C=O)</span>
+                  </div>
+                  <div class="drop-items-box" id="drop-box-ketone"></div>
+                </div>
+                
+                <div class="drop-target drop-target-acid" data-group="acid">
+                  <div class="drop-target-header">
+                    <span class="drop-target-title" style="color: var(--color-acid);">Carboxylic Acids (-COOH)</span>
+                  </div>
+                  <div class="drop-items-box" id="drop-box-acid"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="game-controls">
+              <div class="score-display">Matched: <span id="game1-matched-count">0</span> / 6</div>
+              <button class="btn btn-secondary" style="width: auto;" onclick="resetGame1()">Reset Game</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Game 2: Synthesis Lab -->
+        <div id="game2-container" class="game-container">
+          <div class="glass game-card">
+            <div class="game-description">
+              <h3>Organic Synthesis Lab</h3>
+              <p>Complete multi-step organic synthesis reactions. Select the correct reagent from the palette below and click on the dotted connection slots to apply it.</p>
+            </div>
+
+            <div class="game-tabs" style="margin-bottom: 2rem;">
+              <button id="synthesis-level-0" class="game-tab active-tab" onclick="loadSynthesisLevel(0)" style="font-size: 0.85rem; padding: 0.4rem 1rem;">Path A: Ethanol to Vinegar</button>
+              <button id="synthesis-level-1" class="game-tab" onclick="loadSynthesisLevel(1)" style="font-size: 0.85rem; padding: 0.4rem 1rem;">Path B: Acetone Synthesis</button>
+              <button id="synthesis-level-2" class="game-tab" onclick="loadSynthesisLevel(2)" style="font-size: 0.85rem; padding: 0.4rem 1rem;">Path C: Benzoic Acid</button>
+            </div>
+
+            <div class="synthesis-board" id="synthesis-board-layout">
+              <!-- JS will build nodes dynamically -->
+            </div>
+
+            <div style="text-align: center; margin-top: 1rem;">
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem;">REAGENT PALETTE</p>
+              <div class="reagent-palette" id="reagent-palette-options">
+                <!-- JS will fill reagents -->
+              </div>
+            </div>
+
+            <div class="game-controls">
+              <div class="score-display" id="synthesis-feedback-msg">Reagent status: Ready. Select a reagent to apply.</div>
+              <button class="btn btn-secondary" style="width: auto;" onclick="resetSynthesisLevel()">Reset Path</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quiz Section -->
+      <section id="quiz">
+        <div class="section-header">
+          <h2>3. Final Quiz & Certification</h2>
+          <p>Demonstrate your understanding. Complete this 10-question exam to secure your certificate of completion.</p>
+        </div>
+
+        <div class="quiz-wrapper">
+          <!-- Welcome Screen (if name entered but quiz not started) -->
+          <div class="glass quiz-card" id="quiz-prestart">
+            <h3 style="font-size: 1.75rem; margin-bottom: 1rem; text-align: center;">Ready to test your knowledge, <span class="student-name-placeholder" style="color: var(--color-accent);">Student</span>?</h3>
+            <p style="text-align: center; margin-bottom: 2rem;">The quiz covers nomenclature, properties, diagnostic tests, and synthesis pathways for Aldehydes, Ketones, and Carboxylic Acids. You need <strong>80% or higher</strong> to earn your certificate.</p>
+            <div style="max-width: 250px; margin: 0 auto;">
+              <button class="btn" onclick="startQuiz()">Start Quiz</button>
+            </div>
+          </div>
+
+          <!-- Active Question Screen -->
+          <div class="glass quiz-card" id="quiz-active" style="display: none;">
+            <div class="quiz-progress-container">
+              <span class="quiz-q-num">Question <span id="current-q-index">1</span>/10</span>
+              <div class="quiz-progress-bar-bg">
+                <div class="quiz-progress-bar-fill" id="quiz-progress-fill"></div>
+              </div>
+              <span class="quiz-timer" id="quiz-timer-text">Quiz Active</span>
+            </div>
+            
+            <div class="quiz-question-text" id="quiz-question-placeholder">
+              Which reagent is commonly used to distinguish aldehydes from ketones?
+            </div>
+            
+            <div class="quiz-options-list" id="quiz-options-placeholder">
+              <!-- Options filled by JS -->
+            </div>
+
+            <!-- Explanation Feedbacks -->
+            <div class="quiz-feedback-box" id="quiz-feedback">
+              <div class="quiz-feedback-title" id="quiz-feedback-title-text">
+                Correct!
+              </div>
+              <div class="quiz-feedback-text" id="quiz-feedback-desc-text">
+                Tollens' reagent is an alkaline solution of ammoniacal silver nitrate, which oxidizes aldehydes but not ketones.
+              </div>
+            </div>
+
+            <div style="margin-top: 2rem; display: flex; justify-content: flex-end;">
+              <button class="btn" id="btn-quiz-next" style="width: auto;" onclick="handleQuizNext()">Submit Answer</button>
+            </div>
+          </div>
+
+          <!-- Quiz Results Screen -->
+          <div class="glass quiz-card quiz-results-container" id="quiz-results">
+            <h2>Quiz Results</h2>
+            <p style="margin-bottom: 2rem;">Well done, <span class="student-name-placeholder" style="color: var(--color-accent);">Student</span>!</p>
+
+            <div class="results-score-circle">
+              <div class="results-score-num" id="results-score-pct">80%</div>
+              <div class="results-score-lbl">Your Score</div>
+            </div>
+
+            <div class="results-details">
+              <div class="results-stat">
+                <span class="results-stat-lbl">Correct Answers</span>
+                <span class="results-stat-val" id="results-correct-count">8 / 10</span>
+              </div>
+              <div class="results-stat">
+                <span class="results-stat-lbl">Passing Score</span>
+                <span class="results-stat-val">80%</span>
+              </div>
+              <div class="results-stat">
+                <span class="results-stat-lbl">Status</span>
+                <span class="results-stat-val" id="results-pass-status" style="color: var(--color-success);">PASSED</span>
+              </div>
+            </div>
+
+            <div id="results-success-actions" style="display: none;">
+              <h3 style="color: var(--color-success); margin-bottom: 1rem;">Congratulations! You have unlocked your Certificate!</h3>
+              <p style="margin-bottom: 2rem;">Your personalized certificate is ready below. You can print it out or save it as a PDF.</p>
+              <div style="max-width: 250px; margin: 0 auto 2rem auto;">
+                <a href="#cert-section" class="btn" style="text-decoration: none;">View Certificate</a>
+              </div>
+            </div>
+
+            <div id="results-fail-actions" style="display: none;">
+              <h3 style="color: var(--color-danger); margin-bottom: 1rem;">Keep studying! You need 80% to earn a Certificate.</h3>
+              <p style="margin-bottom: 2rem;">Review the card concepts, practice in the game modules, and try the quiz again.</p>
+              <div style="max-width: 250px; margin: 0 auto 2rem auto;">
+                <button class="btn" onclick="restartQuiz()">Retry Quiz</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certificate Frame (appears when user passes) -->
+        <div id="cert-section" class="certificate-preview-wrapper">
+          <div class="certificate-frame">
+            <div class="certificate-inner">
+              <div class="cert-title">Certificate of Achievement</div>
+              <div class="cert-subtitle">Organic Chemistry Portal</div>
+              <div class="cert-recipient-intro">This is proudly awarded to</div>
+              <div class="cert-recipient-name" id="cert-recipient-name-placeholder">Jane Doe</div>
+              <div class="cert-text">
+                for successfully completing the core curriculum and passing the examinations in <br>
+                <strong>Aldehydes, Ketones & Carboxylic Acids</strong> <br>
+                with a score of <strong id="cert-score-placeholder">90%</strong> on <span id="cert-date-placeholder">July 9, 2026</span>.
+              </div>
+              <div class="cert-footer">
+                <div class="cert-sign-line">
+                  <div class="cert-signature">Antoine Lavoisier</div>
+                  Board of Chemistry
+                </div>
+                <div class="cert-seal">
+                  <div class="cert-seal-icon">&#9733;</div>
+                </div>
+                <div class="cert-sign-line">
+                  <div class="cert-signature" id="cert-date-sign">2026-07-09</div>
+                  Date of Certification
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="cert-btn-group">
+            <button class="btn" style="width: auto;" onclick="window.print()">
+              Print / Save PDF
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+            </button>
+            <button class="btn btn-secondary" style="width: auto;" onclick="restartQuiz()">
+              Retake Quiz
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div> <!-- End Portal Content -->
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-content">
+      <p>&copy; 2026 Chemistry Portal. Designed for interactive learning.</p>
+      <div class="footer-links">
+        <a href="#concepts">Concepts</a>
+        <a href="#games">Games</a>
+        <a href="#quiz">Quiz Lab</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
